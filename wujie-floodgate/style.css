@@ -768,3 +768,6 @@ button.ab { cursor: pointer; background: rgba(26,23,64,.92); box-shadow: 0 0 0 2
 /* 全螢幕提示（手機遙控要求全螢幕時，若瀏覽器需要點擊才允許） */
 #fsprompt { position: fixed; inset: 0; z-index: 9999; display: grid; place-items: center; background: rgba(2,8,12,.6); }
 #fsprompt button { font-size: 40px; font-weight: 900; padding: 30px 60px; border-radius: 24px; border: 3px solid #3fd0c9; background: #0b1c28; color: #eaf4f7; cursor: pointer; font-family: var(--font); }
+
+#fsprompt { background: rgba(2,8,12,.45); pointer-events: none; }
+#fsprompt .fsbox { font-size: 40px; font-weight: 900; padding: 28px 56px; border-radius: 24px; border: 3px solid #3fd0c9; background: #0b1c28; color: #eaf4f7; box-shadow: 0 20px 60px rgba(0,0,0,.5); }

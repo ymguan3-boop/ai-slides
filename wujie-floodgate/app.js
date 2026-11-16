@@ -273,15 +273,24 @@
   // 全螢幕：瀏覽器規定進入全螢幕須有使用者點擊；手機遙控要求時若被拒，畫面顯示大按鈕供講者點一下
   function toggleFull() {
     if (document.fullscreenElement) { document.exitFullscreen().catch(() => {}); return; }
-    document.documentElement.requestFullscreen().catch(() => {
-      if (document.getElementById('fsprompt')) return;
-      const d = document.createElement('div'); d.id = 'fsprompt';
-      d.innerHTML = '<button type="button">⛶ 點此進入全螢幕</button>';
-      d.querySelector('button').onclick = () => { document.documentElement.requestFullscreen().catch(() => {}); d.remove(); };
-      d.addEventListener('click', (e) => { if (e.target === d) d.remove(); });
-      document.body.appendChild(d);
-      setTimeout(() => d.remove(), 15000);
-    });
+    document.documentElement.requestFullscreen().catch(() => armFull());
+  }
+  // 瀏覽器擋下時：在簡報電腦上「按任意鍵或點任意處」即進入全螢幕（不必對準按鈕）
+  let fullArmed = false;
+  function armFull() {
+    if (fullArmed) return; fullArmed = true;
+    const d = document.createElement('div'); d.id = 'fsprompt';
+    d.innerHTML = '<div class="fsbox">⛶ 按任意鍵或點一下畫面，即進入全螢幕</div>';
+    document.body.appendChild(d);
+    const go = (e) => {
+      if (e && e.type === 'keydown' && e.key === 'Escape') { disarm(); return; }
+      document.documentElement.requestFullscreen().catch(() => {});
+      if (e) { e.preventDefault(); e.stopImmediatePropagation(); }
+      disarm();
+    };
+    const disarm = () => { fullArmed = false; d.remove(); removeEventListener('keydown', go, true); removeEventListener('pointerdown', go, true); };
+    addEventListener('keydown', go, true); addEventListener('pointerdown', go, true);
+    setTimeout(() => { if (fullArmed) disarm(); }, 20000);
   }
   document.addEventListener('fullscreenchange', () => { const p = document.getElementById('fsprompt'); if (p && document.fullscreenElement) p.remove(); emit(); });
   addEventListener('keydown', (e) => {
