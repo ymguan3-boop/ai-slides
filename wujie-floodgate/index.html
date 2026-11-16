@@ -12,7 +12,7 @@
 
 <section class="slide" id="s-cover" data-sec="封面" data-notes="主席、各位長官、同仁好。宜蘭縣審計室今天報告的題目是「運用 AI 技術開發 3D 開源等查核工具模組情形」。我們以五結防潮閘門改善工程為例，介紹三項自製工具：3D GIS 淹水模組、手機遠端協助平台，以及施工品質缺失檢測助手。
 ・右上角 QR 可用手機遙控簡報">
-  <div class="qrcard an fade" style="--d:1.2s"><div class="qrbox" data-size="200"></div><div class="qrtxt">手機掃碼<br>遙控簡報</div></div>
+  <div class="qrcard an fade" style="--d:1.2s"><div class="qrbox" data-size="200"></div><div class="qrtxt">手機掃碼<br>遙控簡報<span class="qrwarn">非簡報者<br>請勿掃描</span></div></div>
   <div class="bgimg kenburns" style="background-image:url(img/birdseye.jpg);--kb:24s"></div>
   <div class="shade"></div>
   <svg class="river" viewBox="0 0 1920 1080" fill="none">
@@ -89,7 +89,7 @@
     <div class="pkick an" style="--d:.3s">PART 2</div>
     <h2 class="an" style="--d:.45s">3D GIS 淹水模組</h2>
     <div class="psub an" style="--d:.65s">五結防潮閘門改善工程</div>
-    <div class="pitems an" style="--d:.85s"><span>資料梳理：三個關鍵面向</span><span>評估與驗證：3D 模組 × 專家諮詢</span><span>查核意見 ↔ 機關回覆</span></div>
+    <div class="pitems an" style="--d:.85s"><span>資料梳理：三個關鍵面向</span><span>3DGIS 開源技能架構</span><span>專家諮詢</span><span>查核意見 ↔ 機關回覆</span></div>
   </div>
 </section>
 
@@ -108,119 +108,10 @@
   </div>
 </section>
 
-<section class="slide" id="s-eval" data-calc="1" data-part="2" data-sec="3D GIS 淹水模組" data-notes="接著運用自行開發的 3D 模組評估影響：目標年 2070 年施作後洪水位 EL2.92 公尺，出水高只有 0.28 公尺，堤頂不足 0.22 公尺。再透過水利專家諮詢，三個面向的查核方向都獲得確認。
-・點「AI 輔助參數」（或手機同名按鈕）開啟 Q25 合理性計算式，再點一次關閉">
-  <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
-    <h2 class="title an" style="--d:.15s">評估與驗證：<em>3D 模組 × 專家諮詢</em></h2></div>
-  <div class="evleft an left" style="--d:.3s">
-    <div class="evimg" style="background-image:url(media/shots/risk-1088-after.jpg)"></div>
-    <div class="evtag">3D 模組評估影響｜目標年（2070）Q10 1,088 cms</div>
-    <div class="evnums">
-      <div><span>施作前 洪水位</span><b>EL3.17</b></div>
-      <div><span>施作後 洪水位</span><b>EL2.92</b></div>
-      <div><span>出水高</span><b class="bad">0.28 m</b></div>
-      <div><span>堤頂不足</span><b class="bad">0.22 m</b></div>
-    </div>
-    <button class="calc-trigger evcalc">AI 輔助參數：Q25 合理性計算式</button>
-  </div>
-  <div class="evright">
-    <div class="kicker an" style="--d:.5s;font-size:24px">專家諮詢：確認查核意見方向</div>
-    <div class="evx an right" style="--d:0.7s;--ac:#f2b84b"><b>(1) 設計參數需釐清</b><p>現況 Q25 直接轉為未來 Q10，論證偏弱，應比較方案</p><span class="ok">✓ 方向確認</span></div>
-    <div class="evx an right" style="--d:0.95s;--ac:#ff6b5e"><b>(2) 工程計畫外堤防缺口</b><p>採 1,088 cms 高標準，堤防須全段加高並編列經費</p><span class="ok">✓ 方向確認</span></div>
-    <div class="evx an right" style="--d:1.2s;--ac:#3fd0c9"><b>(3) 極端狀況下需要加設抽水站（> 5 cms）</b><p>閘門通洪 750 對計畫 775 cms，缺口仰賴抽水站</p><span class="ok">✓ 方向確認</span></div>
-  </div>
-  <div class="evflow an" style="--d:1.6s"><span>3D 模組評估影響</span><i>→</i><span>專家諮詢確認</span><i>→</i><span class="hl">查核意見方向正確</span></div>
-  <div class="calcpop" aria-live="polite">
-    <div class="ch">AI 輔助整理參數｜「採用現況 Q25（1,088 cms）作為目標年（2070）堤防保護能力依據」之合理性評估</div>
-    <div class="cgrid">
-      <div class="cbox">
-        <div class="cl">設定</div><div class="cf">設計標準　Z<sub>req</sub> ≥ h(Q10)＋0.5 m（出水高）；且 h(Q25) ≤ Z（不溢堤）</div>
-        <div class="cl">目標年流量</div><div class="cf">Q<sub>2070,Q10</sub>＝現況 Q25＝<b>1,088 cms</b>＝1.16 × 現況 Q10（938 cms）</div>
-        <div class="cl">洪水位</div><div class="cf">h＝f(Q, 斷面, 外水位 EL2.66 m)</div>
-        <div class="cl">① 堤頂高（1K+600）</div><div class="cf">Z<sub>req</sub>＝2.92＋0.50＝<b>EL3.42 m</b><br>F<sub>現況</sub>＝3.20−2.92＝<b class="bad">0.28 m＜0.5 m　不符</b><br>ΔZ＝3.42−3.20＝<b class="bad">＋0.22 m（需加高）</b><br>不溢堤：h(1,088)＝2.92＜3.20　<b class="ok">符合</b></div>
-        <div class="cl">② 閘門排洪</div><div class="cf">q＝1,088÷183 m＝<b>5.95 cms/m</b>；6 道全開可通過；改建後洪水位降低 0.10～0.13 m（通水遮斷率 20.7%→8.6%）</div>
-        <div class="cl">③ 關閘禦潮</div><div class="cf">高地洪水 750 cms、抽水站減排 25 cms、內水 EL2.46 m、防潮標準 EL3.0 m</div>
-      </div>
-      <div class="cbox judge">
-        <div class="jt">評估結論</div>
-        <div class="jv">方向合理，惟屬<b>「超標保守設計」</b></div>
-        <div class="jok">合理：規劃階段既定假設；現況 Q10→Q25 增幅 1.16 倍（＋16%），與氣候變遷短延時降雨增幅（＋10～20%）量級相符；演算鏈完整</div>
-        <div class="jng">待檢討：現況 Q25 與目標年 Q10 統計意涵不同；等於將治理標準由 Q10 提升至 Q25，須經核定並反映經費；1K+600 即暴露此矛盾</div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="slide" data-part="2" id="s-live1" data-sec="3D GIS 淹水模組" data-model="8771" data-model-path="/model/" data-model-rel="models/risk/model/" data-fallback="media/shots/risk-1088-before.jpg" data-notes="這是實際執行的 3D GIS 淹水模組，依目前的設計標準進行模擬。以目標年 2070 年 Q10 一千零八十八 cms 為例，施作前 1K+600 水位 EL3.17 公尺，施作後 EL2.92 公尺；現況堤頂 EL3.20 公尺，出水高只剩 0.28 公尺。模型是空間篩檢，不取代正式水理模式。
-・手機會顯示模型即時畫面：在畫面上拖曳旋轉、輕點點選；下方按鈕切換情境、年份與視角
-・誤開物件資訊等彈窗時，按手機「✕ 關閉模型彈窗」">
-  <div class="modelhead"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div></div>
-  <div class="modelwrap an fade" style="--d:.2s"><div class="fallback" data-msg="模型載入中…（離線時顯示預錄畫面）"></div><span class="live">LIVE｜Three.js</span></div>
-  <div class="modelside">
-    <div class="card an right" style="--d:.4s;padding:20px 22px">
-      <table class="sctable">
-        <tr><th>Q10 情境</th><th>洪峰</th><th>施作前</th><th>施作後</th></tr>
-        <tr><td class="n">一般治理 2020</td><td>775</td><td>2.91</td><td>2.79</td></tr>
-        <tr class="hl"><td class="n">目標年 2070</td><td>1,088</td><td>3.17</td><td>2.92</td></tr>
-        <tr><td class="n">關閘禦潮</td><td>750</td><td>—</td><td>2.46†</td></tr>
-      </table>
-      <div class="hint" style="font-size:16px;margin-top:10px;color:#6f8b97">單位：cms、EL m（1K+600）。† 操作歷程最高內水，非 1K+600，不得與 775 直接計算改善效益。堤頂 EL3.20 m。</div>
-    </div>
-    <div class="hint an right" style="--d:.6s">操作：右側快捷列 <b>775／750／1088</b> 切流量，<b>前／後</b> 切工程施作前後；拖曳旋轉、滾輪縮放。</div>
-  </div>
-</section>
-
-<section class="slide" data-part="2" id="s-live2" data-sec="3D GIS 淹水模組" data-model="8772" data-model-path="/model/" data-model-rel="models/audit/model/" data-fallback="media/shots/audit-view-1-斜視.jpg" data-notes="納入專家意見後的 3D 成果模組，把五個風險查核點放回現場。三個關鍵風險：益本比 0.69、目標年堤頂不足 0.22 公尺、關閘期間依賴抽水站減排 25 cms。審核通知據此提出三項建議：強化經濟性、強化完整性、強化韌性。
-・手機會顯示模型即時畫面；點「？1～？5」開啟查核點分析卡，「✕ 關閉模型彈窗」關閉
-・點「無人機」視角後，手機出現無人機控制器：按住前進／後退／左右轉／上升／下降">
-  <div class="modelhead"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div></div>
-  <div class="modelwrap an fade" style="--d:.2s"><div class="fallback" data-msg="模型載入中…（離線時顯示預錄畫面）"></div><span class="live">LIVE｜Three.js</span></div>
-  <div class="modelside">
-    <div class="card an right" style="--d:.4s;padding:16px 20px">
-      <div class="kicker" style="font-size:18px;margin-bottom:8px">關鍵風險</div>
-      <div class="krow"><b class="num" style="color:#f2b84b">0.69</b><span>益本比偏低</span></div>
-      <div class="krow"><b class="num" style="color:#ff6b5e">0.22 m</b><span>1K+600 堤頂不足（目標年 2070）</span></div>
-      <div class="krow"><b class="num" style="color:#3fd0c9">25 cms</b><span>關閘期間依賴抽水站減排</span></div>
-    </div>
-    <div class="card an right" style="--d:.6s;padding:16px 20px">
-      <div class="kicker" style="font-size:18px;margin-bottom:8px">審核通知三項建議</div>
-      <div class="rec"><b style="color:#f2b84b">強化經濟性</b>比較不同流量方案之成本效益</div>
-      <div class="rec"><b style="color:#ff6b5e">強化完整性</b>併同研謀 1K+600 周邊堤防加高</div>
-      <div class="rec"><b style="color:#3fd0c9">強化韌性</b>量化抽水站失效極限情形並研謀因應</div>
-    </div>
-    <div class="hint an right" style="--d:.8s;font-size:18px;line-height:1.6"><b>AUD-01～05</b>：內外水條件｜堤岸安全餘裕｜極端越波｜閘門多門失效｜抽水站聯合操作</div>
-  </div>
-</section>
-
-<section class="slide" id="s-reply" data-part="2" data-sec="3D GIS 淹水模組" data-notes="左邊是審核通知的查核意見，依三個面向拆分；右邊是宜蘭縣政府的回覆。設計參數部分，縣府說明各流量情境下閘內最高水位皆能達到防洪保護標準，並已檢討不可計效益，嗣後將於評估成果納入益本比檢討；堤防部分，已依審核通知意見納入後續建設計畫參考；抽水站部分，將增設 30 cms 的冬山河主流抽水站，超過減排所需的 25 cms，以增加防洪安全。">
-  <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
-    <h2 class="title an" style="--d:.15s">查核成果：<em>查核意見 ↔ 機關回覆</em></h2></div>
-  <div class="rptitle an" style="--d:.25s"><b>審核通知建議意見</b><p>設計五結防潮閘門改善工程缺乏益本比分析選擇最佳方案，最終採保守數值設計，致益本比偏低；未將工區外堤防高程不足併入建設計畫解決，潛藏溢堤風險；對於須仰賴冬山河兩岸抽水站降低洪災，尚乏抽水功能減損等極限情形之量化評估，允宜檢討改進，確保完工後達成長期防洪禦潮功能及保障冬山河沿岸地區安全</p></div>
-  <div class="rphead"><span>審核通知・查核意見</span><span>宜蘭縣政府回覆</span></div>
-  <div class="rplist">
-    <div class="rprow" style="--ac:#f2b84b">
-      <div class="rpq an left" style="--d:0.4s"><em>(1) 設計參數需釐清</em><p>缺乏益本比分析選擇最佳方案，最終採保守數值設計，致益本比偏低</p></div>
-      <svg class="rparr an fade" style="--d:0.6s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="rpr an right" style="--d:0.8s"><p>防洪設計水位採 EL+3.00 m，比較 Q10 計畫洪水 856、775 cms 及目標年 2070 年 1,088 cms，閘內最高水位分別為 EL+2.69、EL+2.68 及 EL+2.70，皆能達到防洪保護標準。</p><p>除前開可計效益外，另已檢討落實友善環境、推動文化觀光、促進稅收增加等不可計效益之評估。嗣後依審核通知意見注意於評估成果納入益本比檢討內容。</p></div>
-    </div>
-    <div class="rprow" style="--ac:#ff6b5e">
-      <div class="rpq an left" style="--d:0.9s"><em>(2) 工程計畫外堤防缺口</em><p>未將工區外堤防高程不足併入建設計畫解決，潛藏溢堤風險</p></div>
-      <svg class="rparr an fade" style="--d:1.1s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="rpr an right" style="--d:1.3s"><p>已依審核通知意見納入後續建設計畫參考。</p></div>
-    </div>
-    <div class="rprow" style="--ac:#3fd0c9">
-      <div class="rpq an left" style="--d:1.4s"><em>(3) 極端狀況下需要加設抽水站（> 5 cms）</em><p>須仰賴冬山河兩岸抽水站降低洪災，尚乏抽水功能減損等極限情形之量化評估</p></div>
-      <svg class="rparr an fade" style="--d:1.6s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-      <div class="rpr an right" style="--d:1.8s"><p>兩岸抽水站減排 25 cms 之彈性做法，為增設 30 cms 之冬山河主流抽水站，以增加防洪之安全。</p></div>
-    </div>
-  </div>
-  <div class="rpnote an" style="--d:2.4s">機關回覆摘要：補充不可計效益評估、嗣後納入<b>益本比檢討</b>；堤防缺口納入<b>後續建設計畫</b>參考；增設 <b>30 cms</b> 主流抽水站（&gt; 減排需求 25 cms）</div>
-</section>
-
 <section class="slide" id="s-filmA" data-part="2" data-sec="3D GIS 淹水模組" data-film="a" data-notes="（播放短片，無需口述。）
 ・進頁自動播放；空白鍵暫停、C 字幕、R 從頭">
   <div class="film paused" data-film-id="a">
-    <div class="ftitle"><b>短片</b>查核過程與影響分析</div>
+    <div class="ftitle"><b>短片</b>報告梳理至專家諮詢</div>
     <div class="chap"><div class="c1"></div><div class="c2"></div></div>
 
 <div class="scene" data-scene="e1">
@@ -272,13 +163,13 @@
 <div class="scene" data-scene="e4">
       <div style="position:absolute;left:100px;right:100px;top:160px">
         <div class="kicker an">專家諮詢矩陣（會議紀錄）</div>
-        <table class="an" style="--d:0.17s;width:100%;margin-top:22px;border-collapse:separate;border-spacing:0 14px;font-size:32px">
+        <table class="an" style="--d:0.22s;width:100%;margin-top:22px;border-collapse:separate;border-spacing:0 14px;font-size:32px">
           <tr style="color:#6f8b97;font-size:20px"><td style="padding:0 18px">議題</td><td>專家意見</td><td style="width:330px">審計處理</td></tr>
-          <tr class="an left" style="--d:0.53s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">設計流量依據</td><td>現況 Q25 直接轉未來 Q10，論證偏弱</td><td><span class="tag a">審核通知 一(二)</span></td></tr>
-          <tr class="an left" style="--d:1.05s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">堤防完整性</td><td>目標年（2070）1,088 cms 下堤頂缺口 22 公分，須全段加高</td><td><span class="tag a">審核通知 一(三)</span></td></tr>
-          <tr class="an left" style="--d:1.58s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">閘門與抽水站</td><td>通洪 750 對 775 cms，缺口仰賴抽水站</td><td><span class="tag a">審核通知 一(四)</span></td></tr>
-          <tr class="an left" style="--d:2.11s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">水理參數</td><td>N 值前後不一、未律定驗證</td><td><span class="tag d">待補證</span></td></tr>
-          <tr class="an left" style="--d:2.63s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">模擬情境</td><td>聚焦保護標準；強調未加高堤防之風險</td><td><span class="tag c">修正模型解讀</span></td></tr>
+          <tr class="an left" style="--d:0.66s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">設計流量依據</td><td>現況 Q25 直接轉未來 Q10，論證偏弱</td><td><span class="tag a">審核通知 一(二)</span></td></tr>
+          <tr class="an left" style="--d:1.33s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">堤防完整性</td><td>目標年（2070）1,088 cms 下堤頂缺口 22 公分，須全段加高</td><td><span class="tag a">審核通知 一(三)</span></td></tr>
+          <tr class="an left" style="--d:1.99s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">閘門與抽水站</td><td>通洪 750 對 775 cms，缺口仰賴抽水站</td><td><span class="tag a">審核通知 一(四)</span></td></tr>
+          <tr class="an left" style="--d:2.66s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">水理參數</td><td>N 值前後不一、未律定驗證</td><td><span class="tag d">待補證</span></td></tr>
+          <tr class="an left" style="--d:3.32s;background:rgba(13,32,45,.9)"><td style="padding:24px 22px;font-weight:800;width:260px">模擬情境</td><td>聚焦保護標準；強調未加高堤防之風險</td><td><span class="tag c">修正模型解讀</span></td></tr>
         </table>
       </div>
     </div>
@@ -287,15 +178,15 @@
       <div style="position:absolute;left:80px;top:160px;width:860px;height:640px;border-radius:18px;overflow:hidden">
         <div class="shotimg" style="background-image:url(media/shots/risk-1088-before.jpg);filter:saturate(.6) brightness(.7)"></div>
         <div style="position:absolute;left:24px;top:20px;font-size:34px;font-weight:900;color:#ff6b5e">修正前</div>
-        <div class="glass an" style="--d:0.29s;left:24px;bottom:24px;right:24px;font-size:24px;line-height:1.6">呈現大規模溢淹範圍與受災房屋棟數<br><span style="color:#6f8b97;font-size:20px">易被誤讀為受災結論</span></div>
+        <div class="glass an" style="--d:0.37s;left:24px;bottom:24px;right:24px;font-size:24px;line-height:1.6">呈現大規模溢淹範圍與受災房屋棟數<br><span style="color:#6f8b97;font-size:20px">易被誤讀為受災結論</span></div>
       </div>
-      <svg class="an fade" style="--d:0.59s;position:absolute;left:950px;top:440px" width="80" height="80"><path d="M10 40 H66 M46 18 L68 40 L46 62" stroke="#f2b84b" stroke-width="6" fill="none"/></svg>
+      <svg class="an fade" style="--d:0.75s;position:absolute;left:950px;top:440px" width="80" height="80"><path d="M10 40 H66 M46 18 L68 40 L46 62" stroke="#f2b84b" stroke-width="6" fill="none"/></svg>
       <div class="chipcol" style="position:absolute;left:1040px;right:80px;top:170px">
-        <div class="kicker an" style="--d:0.71s;color:#3fd0c9;font-size:34px">修正後</div>
-        <div class="chip an right" style="--d:0.89s">聚焦目標年（2070）Q10 1,088 cms<small>保留 775、750 與 1,088 三種 Q10 情境</small></div>
-        <div class="chip an right" style="--d:1.48s">正式文件、算術推導、空間判釋分開標示<small>A／B／C／D 證據分級</small></div>
-        <div class="chip an right" style="--d:2.07s">建物以「X／Y 部分範圍」呈現<small>不等於全區總數或受災戶數</small></div>
-        <div class="chip an right" style="--d:2.66s">750 與 775 不同口徑，不直接相減求效益</div>
+        <div class="kicker an" style="--d:0.89s;color:#3fd0c9;font-size:34px">修正後</div>
+        <div class="chip an right" style="--d:1.12s">聚焦目標年（2070）Q10 1,088 cms<small>保留 775、750 與 1,088 三種 Q10 情境</small></div>
+        <div class="chip an right" style="--d:1.86s">正式文件、算術推導、空間判釋分開標示<small>A／B／C／D 證據分級</small></div>
+        <div class="chip an right" style="--d:2.61s">建物以「X／Y 部分範圍」呈現<small>不等於全區總數或受災戶數</small></div>
+        <div class="chip an right" style="--d:3.35s">750 與 775 不同口徑，不直接相減求效益</div>
       </div>
     </div>
 
@@ -303,37 +194,128 @@
       <div style="position:absolute;left:80px;right:80px;top:180px">
         <div class="kicker an">審計意見四段式（以 1K+600 堤防為例）</div>
         <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:24px">
-          <div class="card an" style="--d:0.45s;min-height:380px"><div style="font-size:22px;color:#6fd38f;letter-spacing:.1em">查核事實</div><div style="font-size:27px;line-height:1.55;margin-top:12px">1K+600 現況堤頂 EL3.20 m；目標年（2070 年）施作後洪水位 EL2.92 m</div></div>
-          <div class="card an" style="--d:1.36s;min-height:380px"><div style="font-size:22px;color:#3fd0c9;letter-spacing:.1em">依據</div><div style="font-size:27px;line-height:1.55;margin-top:12px">區域排水整治規劃參考手冊：出水高 50 公分為原則</div></div>
-          <div class="card an" style="--d:2.26s;min-height:380px"><div style="font-size:22px;color:#f2b84b;letter-spacing:.1em">風險及影響</div><div style="font-size:27px;line-height:1.55;margin-top:12px">不足 0.22 m，工區外仍有溢堤風險；加高經費未納編</div></div>
-          <div class="card an" style="--d:3.16s;min-height:380px;border-color:#f2b84b"><div style="font-size:22px;color:#ff6b5e;letter-spacing:.1em">建議事項</div><div style="font-size:27px;line-height:1.55;margin-top:12px">併同本工程研謀施工範圍外堤防（1K+600 周邊）加高</div></div>
+          <div class="card an" style="--d:0.57s;min-height:380px"><div style="font-size:22px;color:#6fd38f;letter-spacing:.1em">查核事實</div><div style="font-size:27px;line-height:1.55;margin-top:12px">1K+600 現況堤頂 EL3.20 m；目標年（2070 年）施作後洪水位 EL2.92 m</div></div>
+          <div class="card an" style="--d:1.71s;min-height:380px"><div style="font-size:22px;color:#3fd0c9;letter-spacing:.1em">依據</div><div style="font-size:27px;line-height:1.55;margin-top:12px">區域排水整治規劃參考手冊：出水高 50 公分為原則</div></div>
+          <div class="card an" style="--d:2.85s;min-height:380px"><div style="font-size:22px;color:#f2b84b;letter-spacing:.1em">風險及影響</div><div style="font-size:27px;line-height:1.55;margin-top:12px">不足 0.22 m，工區外仍有溢堤風險；加高經費未納編</div></div>
+          <div class="card an" style="--d:3.98s;min-height:380px;border-color:#f2b84b"><div style="font-size:22px;color:#ff6b5e;letter-spacing:.1em">建議事項</div><div style="font-size:27px;line-height:1.55;margin-top:12px">併同本工程研謀施工範圍外堤防（1K+600 周邊）加高</div></div>
         </div>
       </div>
     </div>
 
 <div class="scene" data-scene="b5">
       <svg style="position:absolute;left:0;top:240px" width="1920" height="420" fill="none" font-family="Microsoft JhengHei" text-anchor="middle">
-        <path class="draw" style="--len:1500;--d:0.12s;--dur:3.6s" d="M260 160 H1660" stroke="#3fd0c9" stroke-width="4"/>
-        <g class="an zoom" style="--d:0.18s"><rect x="140" y="90" width="240" height="140" rx="18" fill="#0d202d" stroke="#3fd0c9" stroke-width="2"/><text x="260" y="152" font-size="30" fill="#eaf4f7" font-weight="800">工作底稿</text><text x="260" y="192" font-size="20" fill="#6f8b97">查核人員</text></g>
-        <g class="an zoom" style="--d:0.90s"><rect x="560" y="90" width="240" height="140" rx="18" fill="#0d202d" stroke="#3fd0c9" stroke-width="2"/><text x="680" y="152" font-size="30" fill="#eaf4f7" font-weight="800">調查報告</text><text x="680" y="192" font-size="20" fill="#6f8b97">擬議處理意見</text></g>
-        <g class="an zoom" style="--d:1.61s"><rect x="980" y="90" width="240" height="140" rx="18" fill="#0d202d" stroke="#3fd0c9" stroke-width="2"/><text x="1100" y="152" font-size="30" fill="#eaf4f7" font-weight="800">內部複核</text><text x="1100" y="192" font-size="20" fill="#6f8b97">主任核定</text></g>
-        <g class="an zoom" style="--d:2.33s"><rect x="1400" y="70" width="280" height="180" rx="18" fill="#2f2510" stroke="#f2b84b" stroke-width="3"/><text x="1540" y="148" font-size="36" fill="#f2b84b" font-weight="900">審核通知</text><text x="1540" y="192" font-size="20" fill="#eaf4f7">建議事項＋查明處理 4 項</text></g>
-        <text class="an fade" style="--d:2.99s" x="960" y="370" font-size="34" fill="#eaf4f7" font-weight="800">強化經濟性・強化完整性・強化韌性</text>
+        <path class="draw" style="--len:1500;--d:0.15s;--dur:3.6s" d="M260 160 H1660" stroke="#3fd0c9" stroke-width="4"/>
+        <g class="an zoom" style="--d:0.23s"><rect x="140" y="90" width="240" height="140" rx="18" fill="#0d202d" stroke="#3fd0c9" stroke-width="2"/><text x="260" y="152" font-size="30" fill="#eaf4f7" font-weight="800">工作底稿</text><text x="260" y="192" font-size="20" fill="#6f8b97">查核人員</text></g>
+        <g class="an zoom" style="--d:1.13s"><rect x="560" y="90" width="240" height="140" rx="18" fill="#0d202d" stroke="#3fd0c9" stroke-width="2"/><text x="680" y="152" font-size="30" fill="#eaf4f7" font-weight="800">調查報告</text><text x="680" y="192" font-size="20" fill="#6f8b97">擬議處理意見</text></g>
+        <g class="an zoom" style="--d:2.03s"><rect x="980" y="90" width="240" height="140" rx="18" fill="#0d202d" stroke="#3fd0c9" stroke-width="2"/><text x="1100" y="152" font-size="30" fill="#eaf4f7" font-weight="800">內部複核</text><text x="1100" y="192" font-size="20" fill="#6f8b97">主任核定</text></g>
+        <g class="an zoom" style="--d:2.93s"><rect x="1400" y="70" width="280" height="180" rx="18" fill="#2f2510" stroke="#f2b84b" stroke-width="3"/><text x="1540" y="148" font-size="36" fill="#f2b84b" font-weight="900">審核通知</text><text x="1540" y="192" font-size="20" fill="#eaf4f7">建議事項＋查明處理 4 項</text></g>
+        <text class="an fade" style="--d:3.77s" x="960" y="370" font-size="34" fill="#eaf4f7" font-weight="800">強化經濟性・強化完整性・強化韌性</text>
       </svg>
-    </div>
-
-    <div class="scene" data-scene="e5">
-      <div class="rplist film3">
-        <div class="rprow" style="--ac:#f2b84b"><div class="rpq an left" style="--d:0.30s"><em>(1) 設計參數需釐清</em></div><svg class="rparr an fade" style="--d:0.50s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="rpr an right" style="--d:0.70s"><p>補充不可計效益評估，嗣後納入益本比檢討</p></div></div>
-        <div class="rprow" style="--ac:#ff6b5e"><div class="rpq an left" style="--d:1.50s"><em>(2) 工程計畫外堤防缺口</em></div><svg class="rparr an fade" style="--d:1.70s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="rpr an right" style="--d:1.90s"><p>納入後續建設計畫參考</p></div></div>
-        <div class="rprow" style="--ac:#3fd0c9"><div class="rpq an left" style="--d:2.70s"><em>(3) 極端狀況下需要加設抽水站（> 5 cms）</em></div><svg class="rparr an fade" style="--d:2.90s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg><div class="rpr an right" style="--d:3.10s"><p>增設 30 cms 冬山河主流抽水站</p></div></div>
-      </div>
     </div>
 
     <div class="sub"></div>
     <button class="bigplay" aria-label="播放">▶</button>
     <div class="ctrl"><button data-act="play" aria-label="播放或暫停">▶</button><button data-act="restart" aria-label="從頭播放">⟲</button><button data-act="cc" aria-label="字幕開關">字幕</button><div class="track"><i></i></div><div class="time">0:00 / 0:00</div></div>
   </div>
+</section>
+
+<section class="slide" id="s-eval" data-calc="1" data-part="2" data-sec="3D GIS 淹水模組" data-notes="這是 3DGIS 開源技能架構：把資料梳理出的三個面向，結合國土測繪中心公開的正射影像、三維建物與 20 公尺數值地形，以及水利署淹水潛勢等政府公開水文資訊，再加入 AI 輔助參數，用 Python 重新驗證，最後以 Three.js 與 WebGL 製作 3DGIS 淹水模型。驗證結果，目標年 2070 年施作後洪水位 EL2.92 公尺，出水高 0.28 公尺，堤頂不足 0.22 公尺。
+・點「AI 輔助參數」（或手機同名按鈕）開啟 Q25 合理性計算式，再點一次關閉">
+  <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
+    <h2 class="title an" style="--d:.15s">3DGIS <em>開源技能架構</em></h2></div>
+  <div class="arch">
+    <div class="ain">
+      <div class="ab an left" style="--d:.3s;--ac:#f2b84b"><b>資料梳理結果</b><span>三個關鍵面向：設計參數、計畫外堤防、抽水站</span></div>
+      <div class="ab an left" style="--d:.45s;--ac:#5aa9ff"><b>國土測繪中心公開圖資</b><span>NLSC 正射影像、3D 建物、20 m 數值地形</span></div>
+      <div class="ab an left" style="--d:.6s;--ac:#3fd0c9"><b>政府公開水文資訊</b><span>經濟部水利署淹水潛勢圖資、Q10 流量與水位</span></div>
+      <button class="ab calc-trigger an left" style="--d:.75s;--ac:#a99cff"><b>AI 輔助參數 ▸</b><span>Q25 合理性評估計算式（點擊開啟）</span></button>
+    </div>
+    <svg class="aflow" width="200" height="560" viewBox="0 0 200 560" fill="none"><path class="draw" style="--len:1200;--d:.9s;--dur:1.4s" d="M0 70 C 90 70, 90 280, 170 280 M0 210 C 90 210, 90 280, 170 280 M0 350 C 90 350, 90 280, 170 280 M0 490 C 90 490, 90 280, 170 280 M150 262 L180 280 L150 298" stroke="#5aa9ff" stroke-width="4" stroke-linecap="round"/></svg>
+    <div class="amid an zoom" style="--d:1.4s"><b>重新驗證</b><span>Python 讀取勾稽資料庫<br>公式驗算・差值檢核</span><em>出水高 0.28 m ＜ 0.5 m</em></div>
+    <svg class="aflow2" width="120" height="60" fill="none"><path class="draw" style="--len:200;--d:1.8s;--dur:.8s" d="M4 30 H100 M80 12 L104 30 L80 48" stroke="#6fd38f" stroke-width="5" stroke-linecap="round"/></svg>
+    <div class="aout an right" style="--d:2s">
+      <div class="aimg" style="background-image:url(media/shots/risk-1088-after.jpg)"></div>
+      <div class="atag">3DGIS 淹水模型｜Three.js／WebGL</div>
+      <div class="anums"><div><span>目標年 施作前</span><b>EL3.17</b></div><div><span>目標年 施作後</span><b>EL2.92</b></div><div><span>堤頂不足</span><b class="bad">0.22 m</b></div></div>
+    </div>
+  </div>
+  <div class="calcpop" aria-live="polite">
+    <div class="ch">AI 輔助整理參數｜「採用現況 Q25（1,088 cms）作為目標年（2070）堤防保護能力依據」之合理性評估</div>
+    <div class="cgrid">
+      <div class="cbox">
+        <div class="cl">設定</div><div class="cf">設計標準　Z<sub>req</sub> ≥ h(Q10)＋0.5 m（出水高）；且 h(Q25) ≤ Z（不溢堤）</div>
+        <div class="cl">目標年流量</div><div class="cf">Q<sub>2070,Q10</sub>＝現況 Q25＝<b>1,088 cms</b>＝1.16 × 現況 Q10（938 cms）</div>
+        <div class="cl">洪水位</div><div class="cf">h＝f(Q, 斷面, 外水位 EL2.66 m)</div>
+        <div class="cl">① 堤頂高（1K+600）</div><div class="cf">Z<sub>req</sub>＝2.92＋0.50＝<b>EL3.42 m</b><br>F<sub>現況</sub>＝3.20−2.92＝<b class="bad">0.28 m＜0.5 m　不符</b><br>ΔZ＝3.42−3.20＝<b class="bad">＋0.22 m（需加高）</b><br>不溢堤：h(1,088)＝2.92＜3.20　<b class="ok">符合</b></div>
+        <div class="cl">② 閘門排洪</div><div class="cf">q＝1,088÷183 m＝<b>5.95 cms/m</b>；6 道全開可通過；改建後洪水位降低 0.10～0.13 m（通水遮斷率 20.7%→8.6%）</div>
+        <div class="cl">③ 關閘禦潮</div><div class="cf">高地洪水 750 cms、抽水站減排 25 cms、內水 EL2.46 m、防潮標準 EL3.0 m</div>
+      </div>
+      <div class="cbox judge">
+        <div class="jt">評估結論</div>
+        <div class="jv">方向合理，惟屬<b>「超標保守設計」</b></div>
+        <div class="jok">合理：規劃階段既定假設；現況 Q10→Q25 增幅 1.16 倍（＋16%），與氣候變遷短延時降雨增幅（＋10～20%）量級相符；演算鏈完整</div>
+        <div class="jng">待檢討：現況 Q25 與目標年 Q10 統計意涵不同；等於將治理標準由 Q10 提升至 Q25，須經核定並反映經費；1K+600 即暴露此矛盾</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="slide" data-part="2" id="s-live1" data-sec="3D GIS 淹水模組" data-model="8771" data-model-path="/model/" data-model-rel="models/risk/model/" data-fallback="media/shots/risk-1088-before.jpg" data-notes="這是實際執行的 3D GIS 淹水模組，依目前的設計標準進行模擬。以目標年 2070 年 Q10 一千零八十八 cms 為例，施作前 1K+600 水位 EL3.17 公尺，施作後 EL2.92 公尺；現況堤頂 EL3.20 公尺，出水高只剩 0.28 公尺。模型是空間篩檢，不取代正式水理模式。
+・手機會顯示模型即時畫面：在畫面上拖曳旋轉、輕點點選；下方按鈕切換情境、年份與視角
+・誤開物件資訊等彈窗時，按手機「✕ 關閉模型彈窗」">
+  <div class="modelhead"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div></div>
+  <div class="modelwrap an fade" style="--d:.2s"><div class="fallback" data-msg="模型載入中…（離線時顯示預錄畫面）"></div><span class="live">LIVE｜Three.js</span></div>
+  <div class="modelside">
+    <div class="card an right" style="--d:.4s;padding:20px 22px">
+      <table class="sctable">
+        <tr><th>Q10 情境</th><th>洪峰</th><th>施作前</th><th>施作後</th></tr>
+        <tr><td class="n">一般治理 2020</td><td>775</td><td>2.91</td><td>2.79</td></tr>
+        <tr class="hl"><td class="n">目標年 2070</td><td>1,088</td><td>3.17</td><td>2.92</td></tr>
+        <tr><td class="n">關閘禦潮</td><td>750</td><td>—</td><td>2.46†</td></tr>
+      </table>
+      <div class="hint" style="font-size:16px;margin-top:10px;color:#6f8b97">單位：cms、EL m（1K+600）。† 操作歷程最高內水，非 1K+600，不得與 775 直接計算改善效益。堤頂 EL3.20 m。</div>
+    </div>
+    <div class="hint an right" style="--d:.6s">操作：右側快捷列 <b>775／750／1088</b> 切流量，<b>前／後</b> 切工程施作前後；拖曳旋轉、滾輪縮放。</div>
+  </div>
+</section>
+
+<section class="slide expertpage" data-part="2" id="s-live2" data-sec="3D GIS 淹水模組" data-model="8772" data-model-path="/model/" data-model-rel="models/audit/model/" data-fallback="media/shots/audit-view-1-斜視.jpg" data-notes="查核意見形成前，我們請國立宜蘭大學水利工程教授諮詢，驗證設計流量依據、堤防加高完整性、閘門通洪與抽水站配置、水理參數與模擬情境。專家意見對應後面審核通知的三個事項：設計參數方面，現況 Q25 轉為未來 Q10 的論證偏弱，應比較方案；堤防方面，採 1,088 cms 高標準就必須全段加高並編列經費；抽水站方面，閘門通洪 750 對計畫 775 cms 的缺口仰賴抽水站，應評估配置。左側為查核證據 3D 模型，可示範查核點與無人機視角。
+・手機會顯示模型即時畫面；點「？1～？5」開啟查核點分析卡，「✕ 關閉模型彈窗」關閉
+・點「無人機」視角後，手機出現無人機控制器：按住前進／後退／左右轉／上升／下降">
+  <div class="modelhead"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div><h2 class="title an mh2" style="--d:.15s">專家諮詢</h2></div>
+  <div class="modelwrap an fade" style="--d:.2s"><div class="fallback" data-msg="模型載入中…（離線時顯示預錄畫面）"></div><span class="live">LIVE｜Three.js</span></div>
+  <div class="modelside xside">
+    <div class="xprof an right" style="--d:.3s"><b>諮詢專家</b><span>國立宜蘭大學 水利工程教授</span></div>
+    <div class="xneed an right" style="--d:.45s"><b>需經專家驗證的部分</b><span>設計流量依據</span><span>堤防加高完整性</span><span>閘門通洪與抽水站配置</span><span>水理參數律定</span><span>模擬情境</span></div>
+    <div class="xmap an right" style="--d:0.6s;--ac:#f2b84b"><em>(1) 設計參數需釐清</em><p>現況 Q25 轉為未來 Q10 論證偏弱，應比較不同方案</p><i>→ 審核通知：強化經濟可行性評估</i></div>
+    <div class="xmap an right" style="--d:0.8s;--ac:#ff6b5e"><em>(2) 工程計畫外堤防缺口</em><p>採 1,088 cms 高標準，堤防須全段加高並編列經費</p><i>→ 審核通知：研謀 1K+600 周邊堤防加高</i></div>
+    <div class="xmap an right" style="--d:1s;--ac:#3fd0c9"><em>(3) 極端狀況下需要加設抽水站（> 5 cms）</em><p>閘門通洪 750 對計畫 775 cms，缺口仰賴抽水站，應評估配置</p><i>→ 審核通知：量化抽水站極限情形並研謀因應</i></div>
+  </div>
+</section>
+
+<section class="slide" id="s-reply" data-part="2" data-sec="3D GIS 淹水模組" data-notes="左邊是審核通知的查核意見，依三個面向拆分；右邊是宜蘭縣政府的回覆。設計參數部分，縣府說明各流量情境下閘內最高水位皆能達到防洪保護標準，並已檢討不可計效益，嗣後將於評估成果納入益本比檢討；堤防部分，已依審核通知意見納入後續建設計畫參考；抽水站部分，將增設 30 cms 的冬山河主流抽水站，超過減排所需的 25 cms，以增加防洪安全。">
+  <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
+    <h2 class="title an" style="--d:.15s">查核成果：<em>查核意見 ↔ 機關回覆</em></h2></div>
+  <div class="rptitle an" style="--d:.25s"><b>審核通知建議意見</b><p>設計五結防潮閘門改善工程缺乏益本比分析選擇最佳方案，最終採保守數值設計，致益本比偏低；未將工區外堤防高程不足併入建設計畫解決，潛藏溢堤風險；對於須仰賴冬山河兩岸抽水站降低洪災，尚乏抽水功能減損等極限情形之量化評估，允宜檢討改進，確保完工後達成長期防洪禦潮功能及保障冬山河沿岸地區安全</p></div>
+  <div class="rphead"><span>審核通知・查核意見</span><span>宜蘭縣政府回覆</span></div>
+  <div class="rplist">
+    <div class="rprow" style="--ac:#f2b84b">
+      <div class="rpq an left" style="--d:0.4s"><em>(1) 設計參數需釐清</em><p>缺乏益本比分析選擇最佳方案，最終採保守數值設計，致益本比偏低</p></div>
+      <svg class="rparr an fade" style="--d:0.6s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="rpr an right" style="--d:0.8s"><p>防洪設計水位採 EL+3.00 m，比較 Q10 計畫洪水 856、775 cms 及目標年 2070 年 1,088 cms，閘內最高水位分別為 EL+2.69、EL+2.68 及 EL+2.70，皆能達到防洪保護標準。</p><p>除前開可計效益外，另已檢討落實友善環境、推動文化觀光、促進稅收增加等不可計效益之評估。嗣後依審核通知意見注意於評估成果納入益本比檢討內容。</p></div>
+    </div>
+    <div class="rprow" style="--ac:#ff6b5e">
+      <div class="rpq an left" style="--d:0.9s"><em>(2) 工程計畫外堤防缺口</em><p>未將工區外堤防高程不足併入建設計畫解決，潛藏溢堤風險</p></div>
+      <svg class="rparr an fade" style="--d:1.1s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="rpr an right" style="--d:1.3s"><p>已依審核通知意見納入後續建設計畫參考。</p></div>
+    </div>
+    <div class="rprow" style="--ac:#3fd0c9">
+      <div class="rpq an left" style="--d:1.4s"><em>(3) 極端狀況下需要加設抽水站（> 5 cms）</em><p>須仰賴冬山河兩岸抽水站降低洪災，尚乏抽水功能減損等極限情形之量化評估</p></div>
+      <svg class="rparr an fade" style="--d:1.6s" width="90" height="40" fill="none"><path d="M6 20 H76 M60 8 L80 20 L60 32" stroke="currentColor" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <div class="rpr an right" style="--d:1.8s"><p>兩岸抽水站減排 25 cms 之彈性做法，為增設 30 cms 之冬山河主流抽水站，以增加防洪之安全。</p></div>
+    </div>
+  </div>
+  <div class="rpnote an" style="--d:2.4s">機關回覆摘要：補充不可計效益評估、嗣後納入<b>益本比檢討</b>；堤防缺口納入<b>後續建設計畫</b>參考；增設 <b>30 cms</b> 主流抽水站（&gt; 減排需求 25 cms）</div>
 </section>
 
 <section class="slide part-slide" id="s-part3" data-part="3" data-sec="手機遠端協助平台" data-notes="第三部分，手機遠端協助平台。" style="--pc:#a99cff">
@@ -469,7 +451,7 @@
 </section>
 
 <section class="slide" id="s-end" data-sec="結語" data-notes="最後以一句話作結：AI 擴大查核視野，專業守住證據底線，審計推動公共治理。宜蘭縣審計室的分享，希望達到拋磚引玉的效果，謝謝大家，歡迎交流指教。">
-  <div class="qrcard an fade" style="--d:.8s"><div class="qrbox" data-size="200"></div><div class="qrtxt">手機掃碼<br>遙控簡報</div></div>
+  <div class="qrcard an fade" style="--d:.8s"><div class="qrbox" data-size="200"></div><div class="qrtxt">手機掃碼<br>遙控簡報<span class="qrwarn">非簡報者<br>請勿掃描</span></div></div>
   <div class="bgimg" style="background-image:url(img/site-aerial.jpg)"></div>
   <div class="shade"></div>
   <div class="three-lines">
@@ -492,7 +474,7 @@
   影片頁：<kbd>空白</kbd> 播放／暫停　<kbd>C</kbd> 字幕　<kbd>R</kbd> 從頭播放<br>
   模型頁：在模型內操作時鍵盤歸模型；<b>點模型外任意處</b>即恢復換頁鍵。
   </div>
-  <div class="helpqr"><div class="qrbox" data-size="220"></div><div>📱 手機掃碼，即可遙控<br><small>換頁、影片播放、字幕、講者備註、說明</small></div></div>
+  <div class="helpqr"><div class="qrbox" data-size="220"></div><div>📱 手機掃碼，即可遙控<br><small>換頁、影片播放、字幕、講者備註、說明</small><br><b class="qrwarn">非簡報者請勿掃描</b></div></div>
 </div></div>
 
 </div></div>

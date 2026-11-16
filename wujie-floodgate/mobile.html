@@ -75,6 +75,7 @@
     <button id="bNotes" data-c="notes">講者備註（投影）</button>
     <button id="bHelp" data-c="help">H 說明</button>
     <button id="bMotion" data-c="motion">減少動態</button>
+    <button id="bFull" data-c="full" style="grid-column:1/-1">⛶ 簡報全螢幕</button>
     <button id="bCalc" data-c="calc" style="display:none;grid-column:1/-1">AI 輔助參數 開／關</button>
   </div>
   <div class="model" id="modelBox">
@@ -119,6 +120,7 @@
       $('bCc').classList.toggle('on', !!(s.film && s.cc));
       $('bNotes').classList.toggle('on', !!s.notes); $('bHelp').classList.toggle('on', !!s.help); $('bMotion').classList.toggle('on', !!s.reduced); $('bMotion').textContent = s.reduced ? '已關閉進場、轉場動畫' : '減少動態';
       renderModel(s.model);
+      $('bFull').classList.toggle('on', !!s.full); $('bFull').textContent = s.full ? '⛶ 結束全螢幕' : '⛶ 簡報全螢幕';
       $('bCalc').style.display = s.calc ? '' : 'none'; $('bCalc').classList.toggle('on', !!s.calcOpen); $('bCalc').textContent = s.calcOpen ? 'AI 輔助參數（已開啟，點此關閉）' : 'AI 輔助參數 開啟';
     }
   }
