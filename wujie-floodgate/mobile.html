@@ -180,7 +180,7 @@
     b.addEventListener('pointerdown', down); b.addEventListener('pointerup', up); b.addEventListener('pointerleave', up); b.addEventListener('pointercancel', up);
   });
 
-  fetch('speaker-notes.json').then((r) => r.json()).then((j) => { notes = j; total = j.length; buildList(); render(); }).catch(() => { buildList(); });
+  fetch('speaker-notes.json?v=' + Date.now(), { cache: 'no-store' }).then((r) => r.json()).then((j) => { notes = j; total = j.length; buildList(); render(); }).catch(() => { buildList(); });
 
   function setHost(on) { hostOnline = on; if (!on) { setStatus('✖ 簡報已關閉，已斷線', 'disconnected'); leave(); } }
   try {
