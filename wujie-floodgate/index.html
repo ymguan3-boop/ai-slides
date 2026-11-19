@@ -82,7 +82,7 @@
   <div class="position-note an" style="--d:1.4s;bottom:110px">Copilot 與 Claude 分屬不同工具，各司其職；<b style="color:#f2b84b">最後判斷仍由專業與審計人員完成</b></div>
 </section>
 
-<section class="slide part-slide" id="s-part2" data-part="2" data-sec="3D GIS 淹水模組" data-notes="第二部分，以五結防潮閘門改善工程為例，說明 3D GIS 淹水模組。" style="--pc:#5aa9ff">
+<section class="slide part-slide" id="s-part2" data-part="2" data-sec="3D GIS 淹水模組" data-notes="審計人員常運用 QGIS 來找出以表格或文字看不出來的「地理空間關聯與分布模式」，但面對大型公共工程，往往無法單純以點線面的方式來驗證審計人員查核的方向是否正確，所以此時最適合以 3D GIS 的方式來進行，加強佐證力。" style="--pc:#5aa9ff">
   <div class="pbg"></div>
   <div class="pnum an zoom" style="--d:.15s">二</div>
   <div class="ptxt">
@@ -93,7 +93,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-core" data-part="2" data-sec="3D GIS 淹水模組" data-notes="面對龐大的期初、期中、期末與基本設計資料，我們運用 AI 快速梳理數據，聚焦一個核心：規劃設計審查意見有沒有在報告結論中落實。AI 爬梳出三個關鍵面向：第一，設計參數需釐清，Q10 先後採用 6 種設計值，最後保守採 1,088 cms，益本比只有 0.69；第二，工程計畫外的堤防缺口，1K+600 堤頂不足 0.22 公尺，加高經費未納入；第三，極端狀況下需要加設抽水站，關閘期間兩岸抽水站須減排 25 cms，卻沒有功能減損的量化評估。">
+<section class="slide" id="s-core" data-part="2" data-sec="3D GIS 淹水模組" data-notes="以我們近期查核的五結防潮閘門改善工程為例，這是一個近 5 億元的工程，資料也非常的多，經過 AI 爬梳後，可以快速切入核心議題。">
   <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
     <h2 class="title an" style="--d:.15s">資料梳理：快速切入<em>核心議題</em></h2></div>
   <div class="docrow">
@@ -108,7 +108,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-filmA" data-part="2" data-sec="3D GIS 淹水模組" data-film="a" data-notes="（播放短片，無需口述。）
+<section class="slide" id="s-filmA" data-part="2" data-sec="3D GIS 淹水模組" data-film="a" data-notes="讓我們先看一下本模組操作流程。
 ・進頁自動播放；空白鍵暫停、C 字幕、R 從頭">
   <div class="film paused" data-film-id="a">
     <div class="ftitle"><b>短片</b>報告梳理至專家諮詢</div>
@@ -219,7 +219,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-eval" data-calc="1" data-part="2" data-sec="3D GIS 淹水模組" data-notes="這是 3DGIS 開源技能架構：把資料梳理出的三個面向，結合國土測繪中心公開的正射影像、三維建物與 20 公尺數值地形，以及水利署淹水潛勢等政府公開水文資訊，再加入 AI 輔助參數，用 Python 重新驗證，最後以 Three.js 與 WebGL 製作 3DGIS 淹水模型。驗證結果，目標年 2070 年施作後洪水位 EL2.92 公尺，出水高 0.28 公尺，堤頂不足 0.22 公尺。
+<section class="slide" id="s-eval" data-calc="1" data-part="2" data-sec="3D GIS 淹水模組" data-notes="再來介紹本模組所使用的技能架構：除了向機關索取相關資料外，納入國土測繪中心公開圖資及相關水文資訊，最重要的是要輸入 AI 輔助參數，這裡我們使用曼寧係數，以驗證該工程的水理計算式，然後運用 Three.js 製作 3D 模型。
 ・點「AI 輔助參數」（或手機同名按鈕）開啟 Q25 合理性計算式，再點一次關閉">
   <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
     <h2 class="title an" style="--d:.15s">3DGIS <em>開源技能架構</em></h2></div>
@@ -260,7 +260,7 @@
   </div>
 </section>
 
-<section class="slide" data-part="2" id="s-live1" data-sec="3D GIS 淹水模組" data-model="8771" data-model-path="/model/" data-model-rel="models/risk/model/" data-fallback="media/shots/risk-1088-before.jpg" data-notes="這是實際執行的 3D GIS 淹水模組，依目前的設計標準進行模擬。以目標年 2070 年 Q10 一千零八十八 cms 為例，施作前 1K+600 水位 EL3.17 公尺，施作後 EL2.92 公尺；現況堤頂 EL3.20 公尺，出水高只剩 0.28 公尺。模型是空間篩檢，不取代正式水理模式。
+<section class="slide" data-part="2" id="s-live1" data-sec="3D GIS 淹水模組" data-model="8771" data-model-path="/model/" data-model-rel="models/risk/model/" data-fallback="media/shots/risk-1088-before.jpg" data-notes="讓我展示一下本模組可以看到什麼？當以機關提供的水文數據代入本模型後，我們以規劃報告預計成果進行真實數據的載入演示（放大並播放強降雨情景），可以看到附近有房子變成了紅色，指的是該房子會有遇到淹水的風險，這也證實依規劃報告仍無法完全防範未來的淹水風險。
 ・手機會顯示模型即時畫面：在畫面上拖曳旋轉、輕點點選；下方按鈕切換情境、年份與視角
 ・誤開物件資訊等彈窗時，按手機「✕ 關閉模型彈窗」">
   <div class="modelhead"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div></div>
@@ -279,7 +279,7 @@
   </div>
 </section>
 
-<section class="slide expertpage" data-part="2" id="s-live2" data-sec="3D GIS 淹水模組" data-model="8772" data-model-path="/model/" data-model-rel="models/audit/model/" data-fallback="media/shots/audit-view-1-斜視.jpg" data-notes="查核意見形成前，我們請國立宜蘭大學水利工程教授諮詢，驗證設計流量依據、堤防加高完整性、閘門通洪與抽水站配置、水理參數與模擬情境。專家意見對應後面審核通知的三個事項：設計參數方面，現況 Q25 轉為未來 Q10 的論證偏弱，應比較方案；堤防方面，採 1,088 cms 高標準就必須全段加高並編列經費；抽水站方面，閘門通洪 750 對計畫 775 cms 的缺口仰賴抽水站，應評估配置。左側為查核證據 3D 模型，可示範查核點與無人機視角。
+<section class="slide expertpage" data-part="2" id="s-live2" data-sec="3D GIS 淹水模組" data-model="8772" data-model-path="/model/" data-model-rel="models/audit/model/" data-fallback="media/shots/audit-view-1-斜視.jpg" data-notes="為了加強佐證力，本模型也經過了國立宜蘭大學水利工程教授的肯定，經其建議修正後，匯整成三個小項。
 ・手機會顯示模型即時畫面；點「？1～？5」開啟查核點分析卡，「✕ 關閉模型彈窗」關閉
 ・點「無人機」視角後，手機出現無人機控制器：按住前進／後退／左右轉／上升／下降">
   <div class="modelhead"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div><h2 class="title an mh2" style="--d:.15s">專家諮詢</h2></div>
@@ -293,7 +293,7 @@
   </div>
 </section>
 
-<section class="slide" id="s-reply" data-part="2" data-sec="3D GIS 淹水模組" data-notes="左邊是審核通知的查核意見，依三個面向拆分；右邊是宜蘭縣政府的回覆。設計參數部分，縣府說明各流量情境下閘內最高水位皆能達到防洪保護標準，並已檢討不可計效益，嗣後將於評估成果納入益本比檢討；堤防部分，已依審核通知意見納入後續建設計畫參考；抽水站部分，將增設 30 cms 的冬山河主流抽水站，超過減排所需的 25 cms，以增加防洪安全。">
+<section class="slide" id="s-reply" data-part="2" data-sec="3D GIS 淹水模組" data-notes="經本室後續追蹤，結果也得到了正面回應，如書面所示。">
   <div class="pad"><div class="kicker sk an" style="--pc:#5aa9ff"><span class="no">二</span>3D GIS 淹水模組</div>
     <h2 class="title an" style="--d:.15s">查核成果：<em>查核意見 ↔ 機關回覆</em></h2></div>
   <div class="rptitle an" style="--d:.25s"><b>審核通知建議意見</b><p>設計五結防潮閘門改善工程缺乏益本比分析選擇最佳方案，最終採保守數值設計，致益本比偏低；未將工區外堤防高程不足併入建設計畫解決，潛藏溢堤風險；對於須仰賴冬山河兩岸抽水站降低洪災，尚乏抽水功能減損等極限情形之量化評估，允宜檢討改進，確保完工後達成長期防洪禦潮功能及保障冬山河沿岸地區安全</p></div>
