@@ -29,6 +29,10 @@
   .grid button.on { background: #4b3510; border-color: #ffc24a; color: #ffd696; } button:disabled { opacity: .35; }
   .film { display: none; background: #1c2a24; border: 1px solid #4d9a6c; border-radius: 14px; padding: 12px; margin-bottom: 12px; } .film.show { display: block; }
   .film p { font-size: .88em; margin-bottom: 8px; color: #a8e0bd; font-variant-numeric: tabular-nums; } .film .grid { margin: 0; }
+  .say { border-radius: 14px; padding: 14px 16px; margin-bottom: 12px; background: #182037; border: 2px solid #3d4b6d; }
+  .say .cue { font-size: .92em; font-weight: 700; color: #a9b0c0; } .say .line { margin-top: 8px; font-size: 1.42em; line-height: 1.6; font-weight: 700; color: #a9b0c0; } .say .line:empty { display: none; }
+  .say.go { border-color: #7fd89a; background: #17301f; } .say.go .cue { color: #7fd89a; } .say.go .line { color: #fff; }
+  .say .cap { margin-top: 10px; padding-top: 8px; border-top: 1px solid #33405f; font-size: .84em; line-height: 1.6; color: #a9b0c0; } .say .cap:empty { display: none; }
   details { background: #182037; border: 1px solid #6a5526; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; } summary { color: #ffc24a; font-weight: 700; font-size: .88em; cursor: pointer; }
   details p { margin-top: 8px; line-height: 1.75; }
   .lt { font-size: .8em; color: #a9b0c0; margin: 4px 2px 6px; }
@@ -44,13 +48,13 @@
   <div class="status" id="status" role="status">連線中…</div>
   <div class="tip" id="tip">電腦還沒開啟聲音：請在電腦上點一下 QR Code 卡片的「全螢幕並開啟聲音」，再按「開始」。</div>
   <div class="now"><div class="pg" id="pg">－</div><div class="tt" id="tt">等待簡報…</div></div>
+  <div class="say" id="say"><div class="cue" id="cue">說書人講稿（只在手機顯示）</div><div class="line" id="line"></div><div class="cap" id="cap"></div></div>
   <div class="nav"><button class="prev" data-c="prev" disabled>◀ 上一步</button><button class="next" data-c="next" id="next" disabled>▶ 開始</button></div>
   <div class="film" id="film"><p id="ftime"></p><div class="grid"><button data-c="play" id="play">▶ 播放影片</button><button data-c="restart">⟲ 從頭播放</button></div></div>
   <div class="grid">
     <button data-c="auto" id="auto" disabled>自動播放</button><button data-c="hold" id="hold" disabled>暫停在本頁</button>
     <button data-c="mute" id="mute" disabled>靜音</button><button data-c="full" id="full" disabled>⛶ 全螢幕</button>
   </div>
-  <details open><summary>本頁講稿（只在手機顯示）</summary><p id="script">－</p></details>
   <div class="lt">點選可直接跳頁</div><div id="list"></div>
 </div>
 <script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
@@ -69,7 +73,15 @@
   }
   function draw() {
     const s = S, p = s && pages[s.h]; document.querySelectorAll('[data-c]').forEach((b) => { b.disabled = !host || !s; }); if (!s) return;
-    $('pg').textContent = s.h ? s.h + ' / ' + (s.total - 1) : '片頭'; $('tt').textContent = p ? p.t : ''; $('script').textContent = (p && p.n) || '－';
+    $('pg').textContent = s.h ? s.h + ' / ' + (s.total - 1) : '片頭'; $('tt').textContent = p ? p.t : ''; {
+      const has = p && p.say, film = p && p.k === 'video', go = s.turn, last = s.h === s.total - 1;
+      $('say').classList.toggle('go', !!(go && has)); $('line').textContent = has ? p.say : ''; $('cap').textContent = p && p.cap && !film ? '簡報旁白：' + p.cap : '';
+      $('cue').textContent = !s.h ? '🎤 先說開場白，說完按「開始」'
+        : film && !go ? (s.film && s.film.p ? '🎬 影片播放中，播完再說' : '▶ 先按「播放影片」')
+        : !has ? (go ? '✅ 旁白說完了，按「下一步」' : '🔊 這一頁交給旁白，您先不用說')
+        : go ? (last ? '🎤 換您說，為故事收尾' : '🎤 換您說，說完按「下一步」') : '🔊 旁白播放中，先看台詞，停了再說';
+      if (s.auto && s.h) $('cue').textContent += '（自動播放不會等您，要說書請關閉自動播放）';
+    }
     $('next').textContent = s.h ? '下一步 ▶' : '▶ 開始'; if (!s.h) { document.querySelector('.prev').disabled = true; $('hold').disabled = true; }
     if (s.h === s.total - 1) $('next').disabled = true;
     const on = (id, v, a, b) => { $(id).classList.toggle('on', !!v); $(id).textContent = v ? a : b; };
