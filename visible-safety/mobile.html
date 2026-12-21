@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<!-- 簡報手機遙控頁（slides-qr-remote 協定：nav／cmd／sync，另加 pages）。頁名與講稿由簡報傳來，與簡報部署在同一資料夾。 -->
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>簡報遙控器｜看得見的安全</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  body { font-family: -apple-system, "Segoe UI", "Microsoft JhengHei", "PingFang TC", "Noto Sans TC", sans-serif; background: #0d1322; color: #f6f0e2; min-height: 100vh; padding: 14px 14px 40px; touch-action: manipulation; }
+  .wrap { max-width: 440px; margin: 0 auto; }
+  h1 { font-size: 1.1em; color: #ffd696; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; }
+  .timer { font-size: 1.35em; font-weight: 800; font-variant-numeric: tabular-nums; background: none; border: 0; color: #f6f0e2; }
+  .timer.warn { color: #ffc24a; } .timer.over { color: #ff7a6b; }
+  .status { font-size: .84em; color: #a9b0c0; margin: 4px 0 10px; } .status.ok { color: #7fd89a; } .status.bad { color: #ffc24a; }
+  .tip { display: none; background: #3a2c10; border: 1px solid #ffc24a; color: #ffe2a8; border-radius: 12px; padding: 10px 12px; margin-bottom: 10px; font-size: .88em; line-height: 1.6; }
+  .tip.show { display: block; }
+  .now { background: #182037; border: 1px solid #33405f; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; }
+  .now .pg { font-size: .82em; color: #ffc24a; font-weight: 700; } .now .tt { font-size: 1.12em; font-weight: 700; margin-top: 3px; line-height: 1.4; }
+  button { font-family: inherit; cursor: pointer; }
+  .nav { display: flex; gap: 12px; margin-bottom: 12px; }
+  .nav button { flex: 1; min-height: 84px; border: 0; border-radius: 16px; font-size: 1.25em; font-weight: 800; color: #fff; }
+  .nav .prev { background: #4a5678; flex: .7; } .nav .next { background: #c4680c; }
+  button:active:not(:disabled) { transform: scale(.97); }
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+  .grid button { min-height: 50px; border-radius: 12px; border: 1px solid #3d4b6d; background: #182037; color: #f6f0e2; font-size: .96em; font-weight: 600; }
+  .grid button.on { background: #4b3510; border-color: #ffc24a; color: #ffd696; } button:disabled { opacity: .35; }
+  .film { display: none; background: #1c2a24; border: 1px solid #4d9a6c; border-radius: 14px; padding: 12px; margin-bottom: 12px; } .film.show { display: block; }
+  .film p { font-size: .88em; margin-bottom: 8px; color: #a8e0bd; font-variant-numeric: tabular-nums; } .film .grid { margin: 0; }
+  details { background: #182037; border: 1px solid #6a5526; border-radius: 14px; padding: 12px 14px; margin-bottom: 12px; } summary { color: #ffc24a; font-weight: 700; font-size: .88em; cursor: pointer; }
+  details p { margin-top: 8px; line-height: 1.75; }
+  .lt { font-size: .8em; color: #a9b0c0; margin: 4px 2px 6px; }
+  .item { width: 100%; text-align: left; display: flex; gap: 10px; align-items: center; min-height: 46px; padding: 8px 12px; margin-bottom: 6px; border-radius: 10px; background: #151c30; border: 1px solid #27314c; color: #f6f0e2; font-size: .94em; }
+  .item em { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 .82em sans-serif; background: #2b3654; color: #cfd8f0; }
+  .item.slide { color: #cfd8f0; } .item.video em { background: #2f6b49; color: #fff; }
+  .item.active { background: #4b3510; border-color: #ffc24a; } .item.active em { background: #ffc24a; color: #1f2a3a; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top"><h1>📱 簡報遙控器</h1><button class="timer" id="timer" aria-label="報告計時，點一下歸零">0:00</button></div>
+  <div class="status" id="status" role="status">連線中…</div>
+  <div class="tip" id="tip">電腦還沒開啟聲音：請在電腦上點一下 QR Code 卡片的「全螢幕並開啟聲音」，再按「開始」。</div>
+  <div class="now"><div class="pg" id="pg">－</div><div class="tt" id="tt">等待簡報…</div></div>
+  <div class="nav"><button class="prev" data-c="prev" disabled>◀ 上一步</button><button class="next" data-c="next" id="next" disabled>▶ 開始</button></div>
+  <div class="film" id="film"><p id="ftime"></p><div class="grid"><button data-c="play" id="play">▶ 播放影片</button><button data-c="restart">⟲ 從頭播放</button></div></div>
+  <div class="grid">
+    <button data-c="auto" id="auto" disabled>自動播放</button><button data-c="hold" id="hold" disabled>暫停在本頁</button>
+    <button data-c="mute" id="mute" disabled>靜音</button><button data-c="full" id="full" disabled>⛶ 全螢幕</button>
+  </div>
+  <details open><summary>本頁講稿（只在手機顯示）</summary><p id="script">－</p></details>
+  <div class="lt">點選可直接跳頁</div><div id="list"></div>
+</div>
+<script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
+<script>
+(() => {
+  const KEY = 'y9S__A.igJ5VQ:OI-7oLz4u4V4NdOoTRK90nUxJLhPo5s6KpQxKnWdFdc', LIMIT = 300;                                 // LIMIT：報告時限（秒），計時變色用
+  const $ = (id) => document.getElementById(id), room = new URLSearchParams(location.search).get('room') || '';
+  let pages = [], S = null, host = false, ch = null, client = null, base = null;
+  const status = (t, c = '') => { $('status').textContent = t; $('status').className = 'status ' + c; };
+  const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
+  const send = (name, data) => { if (!ch || !host) return; ch.publish(name, data); if (navigator.vibrate) navigator.vibrate(12); };
+  const setHost = (v) => { host = v; status(v ? '✅ 已連線' : '⚠️ 找不到簡報。請確認電腦上的簡報仍開著；重新開啟後請重掃 QR Code', v ? 'ok' : 'bad'); draw(); };
+  function list() {
+    const L = $('list'); L.textContent = '';
+    pages.forEach((p, i) => { const b = document.createElement('button'), n = document.createElement('em'), t = document.createElement('span'); b.className = 'item ' + (p.k || ''); n.textContent = i; t.textContent = p.t; b.append(n, t); b.onclick = () => send('nav', { h: i }); L.append(b); });
+  }
+  function draw() {
+    const s = S, p = s && pages[s.h]; document.querySelectorAll('[data-c]').forEach((b) => { b.disabled = !host || !s; }); if (!s) return;
+    $('pg').textContent = s.h ? s.h + ' / ' + (s.total - 1) : '片頭'; $('tt').textContent = p ? p.t : ''; $('script').textContent = (p && p.n) || '－';
+    $('next').textContent = s.h ? '下一步 ▶' : '▶ 開始'; if (!s.h) { document.querySelector('.prev').disabled = true; $('hold').disabled = true; }
+    if (s.h === s.total - 1) $('next').disabled = true;
+    const on = (id, v, a, b) => { $(id).classList.toggle('on', !!v); $(id).textContent = v ? a : b; };
+    on('auto', s.auto, '自動播放中（點此停止）', '自動播放'); on('hold', s.held && !s.film, '已暫停（點此繼續）', '暫停在本頁'); on('mute', s.muted, '已靜音（點此開啟）', '靜音'); on('full', s.full, '⛶ 結束全螢幕', '⛶ 全螢幕');
+    $('tip').classList.toggle('show', host && !s.sound);
+    $('film').classList.toggle('show', !!s.film); if (s.film) { $('ftime').textContent = '介紹影片　' + mmss(s.film.t) + ' / ' + mmss(s.film.d); $('play').textContent = s.film.p ? '❚❚ 暫停影片' : '▶ 播放影片'; }
+    [...$('list').children].forEach((e, i) => { const a = i === s.h; if (a && !e.classList.contains('active') && e.scrollIntoView && document.activeElement !== e) e.dataset.now = 1; e.classList.toggle('active', a); });
+  }
+  setInterval(() => { const t = base == null ? 0 : (Date.now() - base) / 1000; $('timer').textContent = mmss(t); $('timer').className = 'timer' + (t >= LIMIT ? ' over' : t >= LIMIT - 30 ? ' warn' : ''); }, 250);
+  document.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => send('cmd', { c: b.dataset.c }); });
+  $('timer').onclick = () => { if (host && confirm('計時歸零？')) send('cmd', { c: 'reset' }); };
+  if (!/^vs-[a-z0-9]{6,20}$/.test(room)) { status('❌ 網址沒有房間代碼，請掃描簡報片頭的 QR Code', 'bad'); return; }
+  if (!window.Ably) { status('❌ 無法連上遙控服務，請檢查手機網路後重新整理', 'bad'); return; }
+  client = new Ably.Realtime({ key: KEY, clientId: 'mobile-' + Math.random().toString(36).slice(2, 10) });
+  ch = client.channels.get('slide-remote-' + room);
+  const check = () => ch.presence.get().then((m) => { const h = m.some((x) => (x.clientId || '').startsWith('host-')); if (h && !host) { setHost(true); send('cmd', { c: 'hello' }); } else if (!h) setHost(false); }).catch(() => {});
+  ch.subscribe('pages', (m) => { pages = m.data.pages || []; list(); draw(); });
+  ch.subscribe('sync', (m) => { S = m.data; base = S.sec >= 0 ? Date.now() - S.sec * 1000 : null; if (!host) setHost(true); draw(); });
+  ch.presence.subscribe(['enter', 'leave', 'present'], check);
+  const c = client.connection; c.on('connected', () => { ch.presence.enter(); check(); });
+  c.on('connecting', () => status('⏳ 連線中…')); c.on('disconnected', () => status('⚠️ 連線中斷，重新連線中…', 'bad')); c.on('suspended', () => status('⚠️ 連線暫停，請檢查手機網路', 'bad')); c.on('failed', () => status('❌ 連線失敗，請重新整理', 'bad'));
+  // 報告中不讓手機休眠；切回本頁時立即重連
+  let lock = null; const wake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) { /* 不支援 */ } };
+  document.addEventListener('click', () => { if (!lock || lock.released) wake(); });
+  document.addEventListener('visibilitychange', () => { if (!document.hidden) { client.connect(); wake(); check(); } });
+})();
+</script>
+</body>
+</html>
