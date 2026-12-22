@@ -40,73 +40,97 @@
   .item em { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font: 700 .82em sans-serif; background: #2b3654; color: #cfd8f0; }
   .item.slide { color: #cfd8f0; } .item.video em { background: #2f6b49; color: #fff; }
   .item.active { background: #4b3510; border-color: #ffc24a; } .item.active em { background: #ffc24a; color: #1f2a3a; }
+.remote-tools{display:flex;align-items:center;gap:10px;margin:-3px 0 12px;min-height:34px}.remote-tools button{background:#182037;color:#ffd696;border:1px solid #565f7f;border-radius:8px;padding:7px 10px;font-size:.82rem}.remote-tools span{font-size:.78rem;color:#a9b0c0;flex:1}button:focus-visible{outline:3px solid #ffc24a;outline-offset:2px}.film .grid button{min-height:52px}
+ .narration-progress{margin:10px 0 14px;background:#151e30;border:1px solid #53627c;border-radius:12px;padding:10px 12px}.narration-progress[hidden]{display:none}.narration-meta{display:flex;justify-content:space-between;gap:8px;color:#f6e8c5;font-size:.84rem;font-weight:650}.narration-track{display:block;width:100%;height:9px;border:0;border-radius:999px;overflow:hidden;margin:8px 0 2px;background:#35405a;accent-color:#ffc24a}.narration-track::-webkit-progress-bar{background:#35405a}.narration-track::-webkit-progress-value{background:linear-gradient(90deg,#ffe0a5,#f8bd54);transition:width .25s}.narration-track::-moz-progress-bar{background:#ffc24a}.narration-progress.done .narration-track{accent-color:#69dca2}.narration-progress.done .narration-track::-webkit-progress-value{background:#69dca2}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div class="top"><h1>📱 簡報遙控器</h1><button class="timer" id="timer" aria-label="報告計時，點一下歸零">0:00</button></div>
-  <div class="status" id="status" role="status">連線中…</div>
+  <div class="status" id="status" role="status">連線中…</div><div class="remote-tools"><button id="reconnect" type="button">重新連線</button><span id="feedback" role="status" aria-live="polite"></span></div>
   <div class="tip" id="tip">電腦還沒開啟聲音：請在電腦上點一下 QR Code 卡片的「全螢幕並開啟聲音」，再按「開始」。</div>
   <div class="now"><div class="pg" id="pg">－</div><div class="tt" id="tt">等待簡報…</div></div>
+  <section id="narrationProgress" class="narration-progress" hidden aria-label="目前簡報播放進度"><div class="narration-meta"><span id="narrationLabel">旁白播放進度</span><span id="narrationRemaining"></span></div><progress id="narrationBar" class="narration-track" max="100" value="0" aria-label="播放進度"></progress></section>
   <div class="say" id="say"><div class="cue" id="cue">說書人講稿（只在手機顯示）</div><div class="line" id="line"></div><div class="cap" id="cap"></div></div>
   <div class="nav"><button class="prev" data-c="prev" disabled>◀ 上一步</button><button class="next" data-c="next" id="next" disabled>▶ 開始</button></div>
-  <div class="film" id="film"><p id="ftime"></p><div class="grid"><button data-c="play" id="play">▶ 播放影片</button><button data-c="restart">⟲ 從頭播放</button></div></div>
+  <div class="film" id="film"><p id="ftime"></p><div class="grid"><button data-c="play" id="play">▶ 播放影片</button><button data-c="restart">從頭播放</button><button data-c="rewind">倒退 10 秒</button><button data-c="forward">前進 10 秒</button></div></div>
   <div class="grid">
     <button data-c="auto" id="auto" disabled>自動播放</button><button data-c="hold" id="hold" disabled>暫停在本頁</button>
-    <button data-c="mute" id="mute" disabled>靜音</button><button data-c="full" id="full" disabled>⛶ 全螢幕</button>
+    <button data-c="mute" id="mute" disabled>關閉 AI 旁白</button><button data-c="full" id="full" disabled>⛶ 全螢幕</button>
   </div>
   <div class="lt">點選可直接跳頁</div><div id="list"></div>
 </div>
 <script src="https://cdn.ably.com/lib/ably.min-2.js"></script>
 <script>
 (() => {
-  const KEY = 'y9S__A.igJ5VQ:OI-7oLz4u4V4NdOoTRK90nUxJLhPo5s6KpQxKnWdFdc', LIMIT = 300;                                 // LIMIT：報告時限（秒），計時變色用
-  const $ = (id) => document.getElementById(id), room = new URLSearchParams(location.search).get('room') || '';
-  let pages = [], S = null, host = false, ch = null, client = null, base = null;
-  const status = (t, c = '') => { $('status').textContent = t; $('status').className = 'status ' + c; };
-  const mmss = (s) => Math.floor(s / 60) + ':' + String(Math.floor(s % 60)).padStart(2, '0');
-  const send = (name, data) => { if (!ch || !host) return; ch.publish(name, data); if (navigator.vibrate) navigator.vibrate(12); };
-  const setHost = (v) => { host = v; status(v ? '✅ 已連線' : '⚠️ 找不到簡報。請確認電腦上的簡報仍開著；重新開啟後請重掃 QR Code', v ? 'ok' : 'bad'); draw(); };
-  function list() {
-    const L = $('list'); L.textContent = '';
-    pages.forEach((p, i) => { const b = document.createElement('button'), n = document.createElement('em'), t = document.createElement('span'); b.className = 'item ' + (p.k || ''); n.textContent = i; t.textContent = p.t; b.append(n, t); b.onclick = () => send('nav', { h: i }); L.append(b); });
+  const LIMIT=300, $=id=>document.getElementById(id),room=new URLSearchParams(location.search).get('room')||'';
+  // Existing static deck remote transport configuration is retained; never introduce new credentials.
+  const KEY='y9S__A.igJ5VQ:OI-7oLz4u4V4NdOoTRK90nUxJLhPo5s6KpQxKnWdFdc';
+  let pages=[],S=null,host=false,net=false,ch=null,client=null,base=null,pending=null,lastSync=0;
+  const hostId='host-'+room;
+  let mobileId;try{mobileId=sessionStorage.getItem('vs-remote-id');if(!mobileId){mobileId='mobile-'+Array.from(crypto.getRandomValues(new Uint8Array(10)),x=>x.toString(16).padStart(2,'0')).join('');sessionStorage.setItem('vs-remote-id',mobileId)}}catch{mobileId='mobile-'+Math.random().toString(36).slice(2,14)}
+  const status=(text,cls='')=>{$('status').textContent=text;$('status').className='status '+cls};
+  const mmss=s=>{s=Math.max(0,Math.floor(s||0));return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+  const control=()=>net&&host&&S&&(!S.controller||S.controller===mobileId)&&!pending;
+  const setHost=value=>{host=value;status(value?'已找到簡報，正在同步…':'找不到簡報，請在電腦重新開啟 QR Code','bad');draw()};
+  const clearPending=()=>{if(pending)clearTimeout(pending.timer);pending=null;};
+  function send(name,data){
+    if(!control()||!ch)return;
+    const id=mobileId+'-'+Date.now()+'-'+Math.random().toString(36).slice(2,7);
+    pending={id,timer:setTimeout(()=>{clearPending();$('feedback').textContent='尚未確認指令，請檢查連線並再試一次。';draw()},1800)};
+    $('feedback').textContent='傳送指令…';draw();
+    Promise.resolve(ch.publish(name,{...data,id})).catch(()=>{clearPending();$('feedback').textContent='傳送失敗，請重連後再試。';draw()});
+    navigator.vibrate?.(10);
   }
-  function draw() {
-    const s = S, p = s && pages[s.h]; document.querySelectorAll('[data-c]').forEach((b) => { b.disabled = !host || !s; }); if (!s) return;
-    $('pg').textContent = s.h ? s.h + ' / ' + (s.total - 1) : '片頭'; $('tt').textContent = p ? p.t : ''; {
-      const has = p && p.say, film = p && p.k === 'video', go = s.turn, last = s.h === s.total - 1;
-      $('say').classList.toggle('go', !!(go && has)); $('line').textContent = has ? p.say : ''; $('cap').textContent = p && p.cap && !film ? '簡報旁白：' + p.cap : '';
-      $('cue').textContent = !s.h ? '🎤 先說開場白，說完按「開始」'
-        : film && !go ? (s.film && s.film.p ? '🎬 影片播放中，播完再說' : '▶ 先按「播放影片」')
-        : !has ? (go ? '✅ 旁白說完了，按「下一步」' : '🔊 這一頁交給旁白，您先不用說')
-        : go ? (last ? '🎤 換您說，為故事收尾' : '🎤 換您說，說完按「下一步」') : '🔊 旁白播放中，先看台詞，停了再說';
-      if (s.auto && s.h) $('cue').textContent += '（自動播放不會等您，要說書請關閉自動播放）';
-    }
-    $('next').textContent = s.h ? '下一步 ▶' : '▶ 開始'; if (!s.h) { document.querySelector('.prev').disabled = true; $('hold').disabled = true; }
-    if (s.h === s.total - 1) $('next').disabled = true;
-    const on = (id, v, a, b) => { $(id).classList.toggle('on', !!v); $(id).textContent = v ? a : b; };
-    on('auto', s.auto, '自動播放中（點此停止）', '自動播放'); on('hold', s.held && !s.film, '已暫停（點此繼續）', '暫停在本頁'); on('mute', s.muted, '已靜音（點此開啟）', '靜音'); on('full', s.full, '⛶ 結束全螢幕', '⛶ 全螢幕');
-    $('tip').classList.toggle('show', host && !s.sound);
-    $('film').classList.toggle('show', !!s.film); if (s.film) { $('ftime').textContent = '介紹影片　' + mmss(s.film.t) + ' / ' + mmss(s.film.d); $('play').textContent = s.film.p ? '❚❚ 暫停影片' : '▶ 播放影片'; }
-    [...$('list').children].forEach((e, i) => { const a = i === s.h; if (a && !e.classList.contains('active') && e.scrollIntoView && document.activeElement !== e) e.dataset.now = 1; e.classList.toggle('active', a); });
+  function hello(){if(ch&&net&&host)Promise.resolve(ch.publish('cmd',{c:'hello'})).catch(()=>{});}
+  function list(){
+    const L=$('list');L.replaceChildren();pages.forEach((p,i)=>{const b=document.createElement('button'),n=document.createElement('em'),t=document.createElement('span');b.className='item '+(p.k||'');n.textContent=i;t.textContent=p.t;b.append(n,t);b.onclick=()=>send('nav',{h:i});L.append(b)});
   }
-  setInterval(() => { const t = base == null ? 0 : (Date.now() - base) / 1000; $('timer').textContent = mmss(t); $('timer').className = 'timer' + (t >= LIMIT ? ' over' : t >= LIMIT - 30 ? ' warn' : ''); }, 250);
-  document.querySelectorAll('[data-c]').forEach((b) => { b.onclick = () => send('cmd', { c: b.dataset.c }); });
-  $('timer').onclick = () => { if (host && confirm('計時歸零？')) send('cmd', { c: 'reset' }); };
-  if (!/^vs-[a-z0-9]{6,20}$/.test(room)) { status('❌ 網址沒有房間代碼，請掃描簡報片頭的 QR Code', 'bad'); return; }
-  if (!window.Ably) { status('❌ 無法連上遙控服務，請檢查手機網路後重新整理', 'bad'); return; }
-  client = new Ably.Realtime({ key: KEY, clientId: 'mobile-' + Math.random().toString(36).slice(2, 10) });
-  ch = client.channels.get('slide-remote-' + room);
-  const check = () => ch.presence.get().then((m) => { const h = m.some((x) => (x.clientId || '').startsWith('host-')); if (h && !host) { setHost(true); send('cmd', { c: 'hello' }); } else if (!h) setHost(false); }).catch(() => {});
-  ch.subscribe('pages', (m) => { pages = m.data.pages || []; list(); draw(); });
-  ch.subscribe('sync', (m) => { S = m.data; base = S.sec >= 0 ? Date.now() - S.sec * 1000 : null; if (!host) setHost(true); draw(); });
-  ch.presence.subscribe(['enter', 'leave', 'present'], check);
-  const c = client.connection; c.on('connected', () => { ch.presence.enter(); check(); });
-  c.on('connecting', () => status('⏳ 連線中…')); c.on('disconnected', () => status('⚠️ 連線中斷，重新連線中…', 'bad')); c.on('suspended', () => status('⚠️ 連線暫停，請檢查手機網路', 'bad')); c.on('failed', () => status('❌ 連線失敗，請重新整理', 'bad'));
-  // 報告中不讓手機休眠；切回本頁時立即重連
-  let lock = null; const wake = async () => { try { lock = await navigator.wakeLock.request('screen'); } catch (e) { /* 不支援 */ } };
-  document.addEventListener('click', () => { if (!lock || lock.released) wake(); });
-  document.addEventListener('visibilitychange', () => { if (!document.hidden) { client.connect(); wake(); check(); } });
+  function draw(){
+    const s=S,p=s&&pages[s.h],enabled=!!control();
+    if(net&&host&&s)status(s.controller&&s.controller!==mobileId?'另一部手機正在遙控，請先斷開該裝置':'● 已連線｜'+(pending?'等待指令確認':'可遙控'),s.controller&&s.controller!==mobileId?'bad':'ok');
+    document.querySelectorAll('[data-c]').forEach(b=>b.disabled=!enabled);
+    Array.from($('list').children).forEach(b=>b.disabled=!enabled);
+    if(!s){$('narrationProgress').hidden=true;return;}
+    const n=s.narration,progress=$('narrationProgress');progress.hidden=!n||!s.h;
+    if(n&&s.h){const bar=$('narrationBar'),name=n.kind==='video'?'影片':'旁白';const pct=n.done?100:n.total>0?Math.min(99,Math.max(0,n.elapsed/n.total*100)):0;bar.value=pct;progress.classList.toggle('done',!!n.done);$('narrationLabel').textContent=n.muted?'旁白已靜音':n.paused?'旁白已暫停':n.done?name+'已播完':n.waiting?'等待旁白開始':name+'播放進度';$('narrationRemaining').textContent=n.muted?'':n.done?'100%':(n.estimated?'約 ':'')+'剩 '+Math.max(0,Math.ceil(n.total-n.elapsed))+' 秒';}
+    $('pg').textContent=s.h?s.h+' / '+(s.total-1):'片頭';$('tt').textContent=p?.t||'正在同步頁名';
+    const has=p?.say,film=p?.k==='video',go=s.turn,last=s.h===s.total-1;
+    $('say').classList.toggle('go',!!(go&&has));$('line').textContent=has?p.say:'';$('cap').textContent=p?.story&&!film?(s.storyMode?'說書旁白：':'新版說書稿（目前播放原音）：')+p.story:p?.cap&&!film?'簡報旁白：'+p.cap:'';
+    $('cue').textContent=!s.h?'先說開場白，說完按「開始」':film&&!go?(s.film?.p?'影片播放中，播完再說':'請按「播放影片」'):!has?(go?'旁白說完了，按「下一步」':'旁白播放中，先不用說'):go?(last?'說書人收尾':'說書人說完再下一步'):'旁白播放中，停了再說';
+    if(s.auto&&s.h)$('cue').textContent+='（自動播放不會等待講者）';
+    $('next').textContent=s.h?'下一步 ▶':'▶ 開始';
+    if(!s.h){document.querySelector('.prev').disabled=true;$('hold').disabled=true}
+    if(s.h===s.total-1)$('next').disabled=true;
+    const mark=(id,val,a,b)=>{$(id).classList.toggle('on',!!val);$(id).textContent=val?a:b};
+    mark('auto',s.auto,'自動播放中（點此停止）','自動播放');mark('hold',s.held&&!s.film,'已暫停（點此繼續）','暫停在本頁');
+    mark('mute',s.narrMuted??s.muted,'AI 旁白已關閉（點此開啟）','關閉 AI 旁白');
+    mark('full',s.full,'結束全螢幕',s.fullPending?'取消全螢幕要求':'全螢幕');
+    $('tip').classList.toggle('show',host&&(!s.sound||s.fullPending));
+    $('tip').textContent=s.fullPending?'電腦已收到全螢幕要求。瀏覽器規定第一次進入或重新進入全螢幕，須在電腦上點一下出現的確認按鈕。':'電腦聲音尚未啟動：請在電腦按 QR Code 卡片的「全螢幕＋開啟聲音」，再用手機開始。';
+    $('film').classList.toggle('show',!!s.film);if(s.film){$('ftime').textContent='介紹影片　'+mmss(s.film.t)+' / '+mmss(s.film.d);$('play').textContent=s.film.p?'暫停影片':'播放影片'}
+    else for(const b of $('film').querySelectorAll('button'))b.disabled=true;
+    Array.from($('list').children).forEach((e,i)=>{e.classList.toggle('active',i===s.h);e.setAttribute('aria-current',i===s.h?'page':'false')});
+  }
+  setInterval(()=>{const t=base==null?0:(Date.now()-base)/1000;$('timer').textContent=mmss(t);$('timer').className='timer'+(t>=LIMIT?' over':t>=LIMIT-30?' warn':'')},250);
+  document.querySelectorAll('[data-c]').forEach(b=>b.onclick=()=>send('cmd',{c:b.dataset.c}));
+  $('timer').onclick=()=>{if(control()&&confirm('計時歸零？'))send('cmd',{c:'reset'})};
+  $('reconnect').onclick=()=>{clearPending();S=null;host=false;draw();client?.connect();check();};
+  if(!/^vs-[a-z0-9]{6,40}$/.test(room)){status('網址缺少房間代碼，請掃描電腦簡報片頭 QR Code','bad');return}
+  if(!window.Ably){status('無法載入遙控服務，請檢查網路後重新整理','bad');return}
+  client=new Ably.Realtime({key:KEY,clientId:mobileId});
+  ch=client.channels.get('slide-remote-'+room);
+  function check(){if(!net)return;ch.presence.get().then(m=>{const h=m.some(x=>x.clientId===hostId);if(h!==host){setHost(h);if(h)hello()}else if(h&&(!S||Date.now()-lastSync>8000))hello()}).catch(()=>{})}
+  ch.subscribe('pages',m=>{if(m.clientId!==hostId)return;pages=m.data?.pages??[];list();draw()});
+  ch.subscribe('sync',m=>{if(m.clientId!==hostId)return;lastSync=Date.now();S=m.data;base=S.sec>=0?Date.now()-S.sec*1000:null;if(!host)host=true;draw()});
+  ch.subscribe('ack',m=>{if(m.clientId!==hostId||m.data?.to!==mobileId||m.data?.id!==pending?.id)return;clearPending();$('feedback').textContent=m.data.ok?(m.data.detail==='host-gesture'?'電腦已收到，請點一下確認全螢幕':'指令已接收'):'無法執行此指令，請確認目前頁面';draw()});
+  ch.presence.subscribe(['enter','leave','present'],check);
+  const c=client.connection;c.on('connected',async()=>{net=true;status('已連線，尋找簡報…');try{await ch.presence.enter()}catch{}check()});
+  for(const ev of ['connecting','disconnected','suspended','failed','closed'])c.on(ev,()=>{net=false;host=false;clearPending();status(ev==='failed'?'連線失敗，請重連或重新整理':'連線中斷，等待恢復…','bad');draw()});
+  setInterval(check,5000);
+  let lock=null;async function wake(){try{lock=await navigator.wakeLock.request('screen')}catch{}}
+  document.addEventListener('click',()=>{if(!lock||lock.released)wake()});
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden){client.connect();wake();check()}});
 })();
 </script>
 </body>
