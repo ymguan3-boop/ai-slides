@@ -93,7 +93,7 @@
     Array.from($('list').children).forEach(b=>b.disabled=!enabled);
     if(!s){$('narrationProgress').hidden=true;return;}
     const n=s.narration,progress=$('narrationProgress');progress.hidden=!n||!s.h;
-    if(n&&s.h){const bar=$('narrationBar'),name=n.kind==='video'?'影片':'旁白';const pct=n.done?100:n.total>0?Math.min(99,Math.max(0,n.elapsed/n.total*100)):0;bar.value=pct;progress.classList.toggle('done',!!n.done);$('narrationLabel').textContent=n.muted?'旁白已靜音':n.paused?'旁白已暫停':n.done?name+'已播完':n.waiting?'等待旁白開始':name+'播放進度';$('narrationRemaining').textContent=n.muted?'':n.done?'100%':(n.estimated?'約 ':'')+'剩 '+Math.max(0,Math.ceil(n.total-n.elapsed))+' 秒';}
+    if(n&&s.h){const bar=$('narrationBar'),name=n.kind==='video'?'影片':'旁白';const pct=n.done?100:n.total>0?Math.min(99,Math.max(0,n.elapsed/n.total*100)):0;bar.value=pct;progress.classList.toggle('done',!!n.done);$('narrationLabel').textContent=n.muted?'旁白已靜音':n.failed?'旁白暫時無法載入':n.paused?'旁白已暫停':n.done?name+'已播完':n.waiting?'等待旁白開始':name+'播放進度';$('narrationRemaining').textContent=n.muted||n.failed?'':n.done?'100%':(n.estimated?'約 ':'')+'剩 '+Math.max(0,Math.ceil(n.total-n.elapsed))+' 秒';}
     $('pg').textContent=s.h?s.h+' / '+(s.total-1):'片頭';$('tt').textContent=p?.t||'正在同步頁名';
     const has=p?.say,film=p?.k==='video',go=s.turn,last=s.h===s.total-1;
     $('say').classList.toggle('go',!!(go&&has));$('line').textContent=has?p.say:'';$('cap').textContent=p?.story&&!film?(s.storyMode?'說書旁白：':'新版說書稿（目前播放原音）：')+p.story:p?.cap&&!film?'簡報旁白：'+p.cap:'';
